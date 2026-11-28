@@ -1,0 +1,34 @@
+{
+  "_readme": "概率信号规则。chance 触发率；when 条件 minGapHours/pattern/shortStreak+maxLen/flag；outcomes 权重；random 为 true 时全情绪随机；cooldownMs 冷却。改数值别改结构",
+  "cooldownMs": 600000,
+  "rules": [
+    {
+      "id": "reunion",
+      "chance": 0.12,
+      "when": { "minGapHours": 6 },
+      "random": true,
+      "reason": "隔了 {gap} 小时才开口"
+    },
+    {
+      "id": "mention-other",
+      "chance": 0.55,
+      "when": { "pattern": "别的女生|那个女生|学姐|女同学|前女友|别人|朋友|聚会|出去玩" },
+      "outcomes": { "jealous": 6, "content": 3, "curious": 1 },
+      "reason": "他提到别人"
+    },
+    {
+      "id": "short-streak",
+      "chance": 0.55,
+      "when": { "shortStreak": 3, "maxLen": 4 },
+      "outcomes": { "letdown": 5, "bored": 4, "content": 1 },
+      "reason": "连着几条都很短"
+    },
+    {
+      "id": "slow-reply",
+      "chance": 0.6,
+      "when": { "minGapHours": 2 },
+      "outcomes": { "letdown": 4, "clingy": 4, "content": 2 },
+      "reason": "隔了 {gap} 小时才回"
+    }
+  ]
+}

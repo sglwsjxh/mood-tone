@@ -1,0 +1,16 @@
+# deps
+node_modules/
+
+# build
+dist/
+
+# temp
+tmp/
+*.bak
+
+# os
+.DS_Store
+Thumbs.db
+
+# logs
+logs/
